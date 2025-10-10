@@ -1,26 +1,50 @@
-import { Component, DoCheck, OnInit } from '@angular/core';
-import { HomeComponent, Person } from "../../components/home/home.component";
-import { Route, Router } from '@angular/router';
+// home-page.component.ts
+import {
+  Component,
+  DoCheck,
+  OnInit,
+  QueryList,
+  ViewChildren,
+  AfterContentInit,
+  ContentChild,
+  ContentChildren
+} from '@angular/core';
+import { HomeComponent, Person } from '../../components/home/home.component';
 
 @Component({
   selector: 'app-home-page',
+  standalone: true,
   imports: [HomeComponent],
   templateUrl: './home-page.component.html',
-  styleUrl: './home-page.component.css',
+  styleUrls: ['./home-page.component.css'],
 })
-export class HomePageComponent implements OnInit,DoCheck {
-  pname!: string;
-  constructor(){
-  }
-  ngDoCheck(): void {
-    console.log("hello")
-  }
+export class HomePageComponent implements OnInit, DoCheck, AfterContentInit {
+
+  @ViewChildren('home') homeViewChildren!: QueryList<HomeComponent>;
+
+  ngAfterContentInit() {
+ }
+  pname: string = 'mahdi';
+  inputData = { message: 'داده ارسالی از والد' };
+
   ngOnInit(): void {
-  this.pname='mahdi'
-  console.log("changed name to mahdi")
+    this.pname = 'mahdi';
+    console.log('HomePageComponent: changed name to mahdi');
+  }
+
+  ngDoCheck(): void {
+    console.log('HomePageComponent: ngDoCheck triggered');
   }
 
   whoismychild(data: Person[]) {
     this.pname = data[0].name;
+    console.log('Received data from HomeComponent:', data);
+  }
+
+  toggleChildContent() {
+    if (this.homeViewChildren) {
+      this.homeViewChildren.forEach(homechild => homechild.toggleContent());
+    }
   }
 }
+

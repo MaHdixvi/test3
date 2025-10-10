@@ -1,1 +1,16 @@
-<app-home [data]="this.pname" (senddata)="whoismychild($event)">
+<!-- home-page.component.html -->
+<div class="home-page-container">
+  <h1>صفحه اصلی</h1>
+  <p>نام انتخاب‌شده: {{ pname }}</p>
+  <button class="btn" (click)="toggleChildContent()">تغییر نمایش محتوای فرزند</button>
+
+  <!-- استفاده از HomeComponent با Content Projection -->
+  <app-home #home [data]="inputData" (senddata)="whoismychild($event)">
+    <!-- Content Projection -->
+     <h1 #header  id="h1" class="h">hello</h1>
+     <h2 id="h2" class="h">bye</h2>
+     <p #paraghraps>ava said hello to her friend😊</p>
+     <p #paraghraps>zahra said pashmak to armita😒</p>
+  </app-home>
+  
+</div>

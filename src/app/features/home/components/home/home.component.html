@@ -1,98 +1,42 @@
-@if(showContent){
-<div class="row align-items-md-stretch">
-  <div class="col-md-6">
-    <div class="h-100 p-5 text-white bg-primary border rounded-3">
-      <h2>{{ date | date : "yyyy/MMMM/dd hh:mm:ss" }}</h2>
-      <h3>{{ title | slice : 0 }}</h3>
-      <h3>{{ p | percent : "1.1-2" }}</h3>
-      <h3>{{ money | currency : "IRR" : "ریال" : "2.1-1" }}</h3>
-      {{ obj }}
-      <p>Swap the background-color utility and add a `.text-*` color</p>
-      <button
-        class="btn btn-outline-primary"
-        type="button"
-        (click)="toggleContent()"
-      >
-        Toggle Content
-      </button>
-      <div *ngIf="showContent" class="mt-3">
-        <h4>Conditional Content</h4>
-        <p>This section is shown when showContent is true</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div
-      class="h-100 p-5 bg-primary border rounded-3"
-      [ngClass]="{ 'text-danger': textColor }"
-    >
-      <h4>{{data}}</h4>
-      <button class="btn btn-warning" (click)="changeColor()">
-        Toggle Text Color
-      </button>
+<!-- home.component.html -->
+<div class="home-container">
+  <!-- نمایش تاریخ -->
+  <p class="date">زمان کنونی: {{ date | date:'medium' }}</p>
 
-      <div class="mt-3" [ngStyle]="dynamicStyle">
-        <h4>ngStyle Example</h4>
-        <ul>
-          @for(x of items;track $index;let i = $index;let e=$even ) {
-          <li [ngClass]="[e ? 'li_r' : 'li_B', i == 0 ? 'li_b' : '']">
-            {{ i + 1 }} - {{ x }}
-          </li>
-          }
-        </ul>
-      </div>
-      <h2>Add borders</h2>
-      <p>
-        Or, keep it light and add a border for some added definition to the
-        boundaries of your content. Be sure to look under the hood at the source
-        HTML here as we've adjusted the alignment and sizing of both column's
-        content for equal-height.
-      </p>
-      <button
-        class="btn Swap the background-color utility and add a `.text-*` color utility to mix up the jumbotron look. Then, mix and match with additional component themes and more."
-        type="button"
-      >
-        Example button
-      </button>
-    </div>
+  <!-- استفاده از ViewChild -->
+  <div #highlightElement class="highlight-box">
+    <h2>المان با ViewChild</h2>
+    <p>این باکس با ViewChild کنترل می‌شود.</p>
+  </div>
+
+  <!-- استفاده از ViewChildren -->
+  <ul class="item-list">
+    <li *ngFor="let item of items" #listItem class="list-item">{{ item }}</li>
+  </ul>
+
+  <!-- نمایش Input و Output -->
+  <div class="input-output">
+    <p>داده ورودی: {{ data | json }}</p>
+    <button class="btn" (click)="changeColor()">تغییر رنگ و ارسال داده</button>
+  </div>
+
+  <!-- نمایش Content Projection -->
+<div class="content-projection">
+  <h3>نقش‌های پروژه‌شده</h3>
+
+
+  <!-- اضافه کردن عنصری برای استفاده با ContentChild -->
+  <div #roleDetails class="role-details">محتوای پروژه‌شده</div>
+</div>
+
+  <!-- دکمه تغییر نمایش محتوا -->
+  <button class="btn" (click)="toggleContent()">{{ showContent ? 'مخفی کردن' : 'نمایش' }} محتوا</button>
+
+  <!-- نمایش سایر داده‌ها -->
+  <div *ngIf="showContent" class="content">
+    <p>عنوان‌ها: {{ title.join(', ') }}</p>
+    <p>درصد: {{ p | percent }}</p>
+    <p>پول: {{ money | currency:'IRR':'symbol':'1.0-0' }}</p>
+    <p>کاربران: {{ obj | json }}</p>
   </div>
 </div>
-}@else if (!showContent) {
-
-}
-<!-- @switch (date.getDay()) {
-  @case (6) {
-    <h1>
-      شنبه
-    </h1>
-  }
-  @case (0) {
-    <h1>
-      یکشنبه
-    </h1>
-  }
-  @case (1) {
-    <h1>
-      دوشنبه
-    </h1>
-  }@case (2) {
-    <h1>
-      سه شنبه
-    </h1>
-  }@case (3) {
-    <h1>
-      چهارشنبه
-    </h1>
-  }@case (4) {
-    <h1>
-      پنجشنبه
-    </h1>
-  }@case (5) {
-    <h1>
-      جمعه
-    </h1>
-  }
-  @default {
-<h1>idk</h1>
-  }
-} -->
